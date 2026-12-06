@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0d1220;
+  --surface: #151b30;
+  --surface-2: #1b2340;
+  --text: #eef1f8;
+  --dim: #a8b0c2;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #ff5c9e;
+  --burgundy: #7b1230;
+  --pink: #ff5c9e;
+  --purple: #8b5cf6;
+  --orange: #ff7a1a;
+  --blue: #2f7bff;
+  --green: #22c55e;
+  --gold: #ffc531;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono2 { font-family: var(--font-mono); }
+
+/* ---------- Aurora Meridian animated background ---------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(123, 18, 48, 0.55) 0%, transparent 55%),
+    radial-gradient(100% 80% at -10% 100%, rgba(11, 61, 46, 0.5) 0%, transparent 55%),
+    linear-gradient(160deg, #131a33 0%, #0d1220 48%, #0a0e1c 100%);
+  z-index: 0;
+}
+.aurora::before {
+  /* faint atlas dot grid */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(90% 75% at 50% 40%, black 30%, transparent 100%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.aurora-blob.b1 {
+  width: 55vmax; height: 55vmax; left: -14vmax; top: -18vmax;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.75), transparent 65%);
+  animation: aurora-drift-1 26s ease-in-out infinite alternate;
+}
+.aurora-blob.b2 {
+  width: 48vmax; height: 48vmax; right: -12vmax; top: 6vmax;
+  background: radial-gradient(circle, rgba(255, 92, 158, 0.6), transparent 65%);
+  animation: aurora-drift-2 32s ease-in-out infinite alternate;
+}
+.aurora-blob.b3 {
+  width: 44vmax; height: 44vmax; left: 22vmax; bottom: -20vmax;
+  background: radial-gradient(circle, rgba(47, 123, 255, 0.55), transparent 65%);
+  animation: aurora-drift-3 38s ease-in-out infinite alternate;
+}
+.aurora-blob.b4 {
+  width: 26vmax; height: 26vmax; right: 16vmax; bottom: -6vmax;
+  background: radial-gradient(circle, rgba(255, 122, 26, 0.4), transparent 65%);
+  animation: aurora-drift-2 24s ease-in-out infinite alternate-reverse;
+}
+@keyframes aurora-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(9vmax, 6vmax) scale(1.15); }
+}
+@keyframes aurora-drift-2 {
+  from { transform: translate(0, 0) scale(1.05); }
+  to { transform: translate(-8vmax, 9vmax) scale(0.92); }
+}
+@keyframes aurora-drift-3 {
+  from { transform: translate(0, 0) scale(0.95); }
+  to { transform: translate(-6vmax, -7vmax) scale(1.12); }
+}
+
+/* ---------- Game motion ---------- */
+@keyframes kapagi-pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.kapagi-pop { animation: kapagi-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+
+@keyframes float-up {
+  0% { transform: translateY(6px); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateY(-44px); opacity: 0; }
+}
+.float-up { animation: float-up 1.15s ease-out both; }
+
+@keyframes target-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.target-pulse { animation: target-pulse 1.5s ease-in-out infinite; }
+
+@keyframes rise-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.rise-in { animation: rise-in 0.45s ease-out both; }
+
+@keyframes streak-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 197, 49, 0.5)); }
+  50% { filter: drop-shadow(0 0 9px rgba(255, 197, 49, 0.95)); }
+}
+.streak-glow { animation: streak-glow 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob, .target-pulse, .streak-glow { animation: none; }
+  .kapagi-pop, .rise-in, .float-up { animation-duration: 0.01s; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
